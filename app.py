@@ -22,7 +22,7 @@ st.caption("Simulated docked-drone property monitoring: telemetry + video frame 
 
 with st.sidebar:
     st.header("Controls")
-    if st.button("? Run / Reprocess Simulation", use_container_width=True):
+    if st.button("Run / Reprocess Simulation", use_container_width=True):
         logs, alerts = process_all(DB_PATH)
         st.session_state["logs"] = logs
         st.session_state["alerts"] = alerts
@@ -34,10 +34,10 @@ with st.sidebar:
     st.write("- Telemetry (time, location, altitude, speed, battery)")
     st.markdown("---")
     st.markdown("**Alert rules**")
-    st.write("- Loitering at gate (late/early) ? HIGH")
-    st.write("- Unknown person ? HIGH")
-    st.write("- Person after 22:00 ? MEDIUM")
-    st.write("- Battery < 35% ? SAFETY")
+    st.write("- Loitering at gate (late/early) -> HIGH")
+    st.write("- Unknown person -> HIGH")
+    st.write("- Person after 22:00 -> MEDIUM")
+    st.write("- Battery < 35% -> SAFETY")
 
 # auto-run on first load
 if "ran" not in st.session_state:
@@ -66,7 +66,7 @@ with tab1:
     with left:
         st.subheader("Activity Logs")
         for item in st.session_state.get("logs", []):
-            st.markdown(f"<div class='logline'><b>{item['timestamp']}</b> ? {item['log']}</div>", unsafe_allow_html=True)
+            st.markdown(f"<div class='logline'><b>{item['timestamp']}</b> -> {item['log']}</div>", unsafe_allow_html=True)
     with right:
         st.subheader("Alerts")
         if not alerts_rows:
@@ -119,14 +119,14 @@ with tab2:
 with tab3:
     st.subheader("Follow-up Questions")
     st.write("Ask about what the agent saw (objects, people, vehicles, alerts, or a time like 12:00).")
-    question = st.text_input("Your question", placeholder="What objects were in the video?")
+    question = st.text_input("Your question", placeholder="What objects were in the video")
     if st.button("Ask"):
         if question.strip():
             st.success(answer_question(question.strip(), DB_PATH))
         else:
             st.warning("Type a question first.")
     st.markdown("**Examples:**")
-    st.code("What objects were in the video?\nShow vehicle events\nWere there any alerts?\nWhat happened at 00:01?")
+    st.code("What objects were in the video\nShow vehicle events\nWere there any alerts\nWhat happened at 00:01")
 
 with tab4:
     st.subheader("Telemetry + Frame Context")

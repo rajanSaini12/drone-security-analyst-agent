@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 from agent import process_all, get_all_frames, get_alerts, query_frames, summarize_video, answer_question, DB_PATH
 
-st.set_page_config(page_title="Drone Security Analyst", page_icon="??", layout="wide")
+st.set_page_config(page_title="Drone Security Analyst", page_icon=":satellite:", layout="wide")
 
 st.markdown("""
 <style>
@@ -17,7 +17,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.title("?? Drone Security Analyst Agent")
+st.title("Drone Security Analyst Agent")
 st.caption("Simulated docked-drone property monitoring: telemetry + video frame analysis + alerts + indexed search.")
 
 with st.sidebar:
@@ -59,7 +59,7 @@ c4.metric("Locations", len(set(r["location"] for r in frames)))
 st.markdown("### AI Video Summary")
 st.info(summarize_video(DB_PATH))
 
-tab1, tab2, tab3, tab4 = st.tabs(["?? Logs & Alerts", "?? Indexed Frames (Search)", "?? Ask the Agent", "??? Telemetry"])
+tab1, tab2, tab3, tab4 = st.tabs(["Logs & Alerts", "Indexed Frames (Search)", "Ask the Agent", "Telemetry"])
 
 with tab1:
     left, right = st.columns([1.2, 1])
